@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoadSense AI | Road Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">RS<span>✦</span></div>
+        <div><h2>RoadSense <span>AI</span></h2><small>ROAD INTELLIGENCE</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#live-map"><span>⌖</span> Live map</a>
+        <a class="nav-link" href="#analytics"><span>◫</span> Analytics</a>
+        <a class="nav-link" href="#history"><span>◷</span> Detection history</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="device-panel">
+          <div class="device-head"><span class="pulse"></span> DEVICE LINK</div>
+          <strong id="device-status">OFFLINE</strong>
+          <p id="connection-status">Awaiting ESP32 signal</p>
+        </div>
+        <div class="sidebar-foot">ROADSENSE AI <span>•</span> MINI PROJECT 2026</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">ROAD NETWORK / MONITORING</div><h1>Command Center</h1></div>
+        <div class="top-actions">
+          <div class="live-chip"><span class="pulse"></span> LIVE SYSTEM</div>
+          <div class="user-chip"><div class="avatar">RA</div><span>Road Admin</span></div>
+        </div>
+      </header>
+
+      <section class="welcome" id="overview">
+        <div><div class="eyebrow cyan">INTELLIGENT ROAD ANALYTICS</div><h2>Road health, <span>in real time.</span></h2>
+        <p>Monitor detected road hazards, location signals and device connectivity from one control surface.</p></div>
+        <div class="date-pill"><span>◷</span><span id="current-date">--</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-head"><span>TOTAL DETECTIONS</span><i class="icon violet">◉</i></div><div class="stat-number" id="total-potholes">0</div><div class="stat-foot"><span class="tiny-dot violet-dot"></span> All recorded events</div></article>
+        <article class="stat-card"><div class="stat-head"><span>DETECTED TODAY</span><i class="icon cyan-icon">⌁</i></div><div class="stat-number" id="today-potholes">0</div><div class="stat-foot"><span class="tiny-dot cyan-dot"></span> Current day activity</div></article>
+        <article class="stat-card"><div class="stat-head"><span>GPS SIGNAL</span><i class="icon green-icon">⌖</i></div><div class="stat-number status-number" id="gps-status">WAITING</div><div class="stat-foot"><span class="tiny-dot green-dot"></span> Coordinate availability</div></article>
+        <article class="stat-card"><div class="stat-head"><span>DEVICE LINK</span><i class="icon amber-icon">⌁</i></div><div class="stat-number status-number" id="device-card-status">OFFLINE</div><div class="stat-foot"><span class="tiny-dot amber-dot"></span> ESP32 connection</div></article>
+      </section>
+
+      <section class="panel map-panel" id="live-map">
+        <div class="panel-head"><div><div class="eyebrow">GEOSPATIAL VIEW</div><h3>Live hazard map</h3><p>Location pins for reported pothole events</p></div><div class="map-legend"><span><i class="legend-dot high"></i> High</span><span><i class="legend-dot medium"></i> Medium</span><span><i class="legend-dot low"></i> Low</span></div></div>
+        <div id="map"></div>
+        <div class="map-foot"><span><span class="tiny-dot cyan-dot"></span> Map tiles © OpenStreetMap contributors</span><span id="map-count">0 plotted locations</span></div>
+      </section>
+
+      <section class="analytics-grid" id="analytics">
+        <article class="panel chart-panel"><div class="panel-head"><div><div class="eyebrow">SEVERITY DISTRIBUTION</div><h3>Hazard classification</h3></div><span class="panel-tag">LIVE DATA</span></div><div class="chart-wrap"><canvas id="severity-chart"></canvas></div></article>
+        <article class="panel insight-panel"><div class="panel-head"><div><div class="eyebrow">SYSTEM INSIGHT</div><h3>Detection summary</h3></div></div><div class="insight-row"><span class="insight-icon">⌖</span><div><small>GPS-LOCATED EVENTS</small><strong id="located-count">0</strong></div></div><div class="insight-row"><span class="insight-icon purple-bg">◈</span><div><small>HIGH SEVERITY EVENTS</small><strong id="high-count">0</strong></div></div><div class="insight-note">Severity values are supplied by the device payload. Events without a severity label are shown as unclassified.</div></article>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-head history-head"><div><div class="eyebrow">EVENT LOG / DATABASE</div><h3>Detection history</h3><p>Latest received pothole records</p></div><button id="download-report" class="download-btn">↓ Download report <span>CSV</span></button></div>
+        <div class="table-scroll"><table><thead><tr><th>EVENT ID</th><th>DATE &amp; TIME</th><th>LATITUDE</th><th>LONGITUDE</th><th>SEVERITY</th></tr></thead><tbody id="detection-table"><tr><td colspan="5" class="empty-state">No detections received yet — waiting for ESP32 data.</td></tr></tbody></table></div>
+        <div class="table-foot"><span>Showing up to 100 latest events</span><span id="history-count">0 records</span></div>
+      </section>
+      <footer>RoadSense AI <span>•</span> ESP32 based pothole detection <span class="footer-right">MONITORING INTERFACE</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
